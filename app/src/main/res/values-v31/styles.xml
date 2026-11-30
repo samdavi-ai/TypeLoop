@@ -1,0 +1,6 @@
+<resources>
+    <style name="AppTheme.Starting" parent="AppTheme">
+        <item name="android:windowSplashScreenBackground">@color/typeloop_surface</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_typeloop_foreground</item>
+    </style>
+</resources>

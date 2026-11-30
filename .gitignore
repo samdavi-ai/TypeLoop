@@ -1,0 +1,72 @@
+# Gradle & Build Artifacts
+.gradle/
+build/
+**/build/
+out/
+bin/
+gen/
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Android / Kotlin Caches
+.kotlin/
+kotlin-js-store/
+
+# Built Packages & Binaries
+*.apk
+*.apk.zip
+*.ap_
+*.aab
+*.dex
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local Configuration
+local.properties
+
+# IDE & Editor Files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.navigation/
+
+# OS & System-Generated Files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Signing Keys, Keystores & Credentials
+*.jks
+*.keystore
+*.bks
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.env
+.env.*
+keystore.properties
+signing.properties
+secrets.properties
+credentials.json
+service-account*.json
+google-services.json
+**/google-services.json
+
+# Logs, Crash Dumps & Lint Reports
+*.log
+hs_err_pid*
+replay_pid*
+*.hprof
+lint-results*

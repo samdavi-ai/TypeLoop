@@ -1,0 +1,23 @@
+<resources>
+    <color name="typeloop_surface">#08070D</color>
+    <color name="typeloop_accent">#B597FF</color>
+
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/typeloop_accent</item>
+        <item name="android:windowBackground">@color/typeloop_surface</item>
+        <item name="android:colorBackground">@color/typeloop_surface</item>
+        <item name="android:colorBackgroundFloating">#1A1724</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/typeloop_surface</item>
+        <item name="android:navigationBarColor">@color/typeloop_surface</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="AppTheme.Starting" parent="AppTheme" />
+
+    <style name="TypeLoopDialogMotion">
+        <item name="android:windowEnterAnimation">@anim/typeloop_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/typeloop_dialog_exit</item>
+    </style>
+</resources>
