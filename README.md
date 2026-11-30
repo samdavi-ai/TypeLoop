@@ -1,25 +1,36 @@
 # TypeLoop
 
-A customizable Android keyboard that automatically generates, types, erases, and loops text using native Android IME APIs.
+> **Keep them waiting... without typing a word.**
+
+A customizable Android keyboard that automatically generates, types, and erases random text in a continuous loop using native Android IME APIs.
 
 ---
 
 ## Project Overview
 
-TypeLoop is an Android application and custom Input Method Service (`InputMethodService`) built in Kotlin with zero third-party runtime dependencies. When activated on a compatible, empty text field, the keyboard generates random lowercase alphanumeric sequences, types them character by character at a configurable cadence, erases only the characters it inserted, and repeats the loop until stopped.
+TypeLoop is an Android application and custom Input Method Service (`InputMethodService`) built in Kotlin with zero third-party runtime dependencies. It automatically generates, types, and erases random text in a continuous loop inside a compatible, empty text field—helping keep the **“typing…”** indicator active in supported messaging apps so it appears you are still composing a message while the recipient waits for your response.
 
-TypeLoop is designed strictly as a controlled typing utility:
+> **Platform Note:** Whether a typing indicator appears, how long it remains active, and whether third-party keyboards are permitted depend on the messaging platform and target app. TypeLoop only uses standard public Android `InputMethodService` and `InputConnection` APIs.
 
-- **Control-only IME panel** with dedicated **Start**, **Pause / Resume**, **Stop**, and **Switch keyboard** actions.
-- **No message submission**: TypeLoop never implements a Send, Enter, or submit action.
-- **Strict editor safety checks**: refuses to start in non-empty fields, password fields, non-text inputs, or fields flagged with `IME_FLAG_NO_PERSONALIZED_LEARNING`, and halts immediately without deleting if focus or cursor position changes unexpectedly.
+TypeLoop is built for safe, hands-free control:
+
+- **Control over when typing starts and stops**: Dedicated **Start**, **Pause / Resume**, **Stop**, and **Switch keyboard** buttons on the IME panel.
+- **No automatic message sending**: TypeLoop never implements a Send, Enter, or submit action—no message is ever sent.
+- **Strict editor safety checks**: Refuses to start in non-empty fields, password fields, non-text inputs, or fields flagged with `IME_FLAG_NO_PERSONALIZED_LEARNING`, and halts immediately without deleting if focus or cursor position changes unexpectedly.
 
 ---
 
 ## Key Features
 
+### Highlights
+- **Continuous typing indicator**: Keeps composing activity going in supported messaging apps by cycling text through the active input field *(indicator behavior depends on the messaging platform)*.
+- **Automatic random text generation**: Produces fresh, space-separated chunks of random lowercase letters and digits (`a–z`, `0–9`) on every cycle.
+- **Automatic typing and erasing**: Types generated characters at a configurable pace, erases only the characters TypeLoop inserted, verifies the field is empty, and immediately loops with a new sequence.
+- **No automatic message sending**: A control-only IME panel with zero Send, Enter, or submit actions—nothing is ever transmitted.
+- **Customizable typing speed and appearance**: Fine-tune cycle counts, chunk length ranges, typing/erase delays, themes, custom RGB colors, visual quality presets, and 12 animated Canvas effects.
+- **Control over when typing starts and stops**: Start, pause, resume, or stop (which cleanly erases TypeLoop's draft) directly from the keyboard, or switch back to your primary keyboard in one tap.
+
 ### Automated Loop Keyboard (`TypeLoopImeService`)
-- **Generate, type, erase, and loop**: Produces fresh, space-separated chunks of lowercase letters and digits (`a–z`, `0–9`) on every cycle.
 - **Configurable cycle parameters**:
   - Chunks per cycle: `1–500` (default: `15`)
   - Chunk length range: min `4–60`, max `4–80` characters (default: `18–22`)
@@ -130,7 +141,7 @@ Transfer `app/build/outputs/apk/debug/app-debug.apk` to your Android device (And
 - **Empty field required**: TypeLoop will not start if any text or selection is already present in the target field.
 - **Excluded fields**: Password fields (`TYPE_TEXT_VARIATION_PASSWORD`, `TYPE_TEXT_VARIATION_VISIBLE_PASSWORD`, `TYPE_TEXT_VARIATION_WEB_PASSWORD`), non-text inputs (such as number-only fields), and fields marked with `IME_FLAG_NO_PERSONALIZED_LEARNING` are blocked.
 - **Unexpected changes**: If focus moves, the keyboard hides, the cursor shifts, or the target app rejects input updates, TypeLoop aborts immediately without deleting remaining text so unrelated text is never affected.
-- **App support**: Host applications control whether third-party keyboards are accepted and how typing indicators are surfaced.
+- **Platform & app behavior**: Typing indicator behavior (such as whether `"typing…"` is displayed, how quickly it expires, and whether third-party keyboards are allowed) depends on the messaging platform and host application.
 
 ---
 
